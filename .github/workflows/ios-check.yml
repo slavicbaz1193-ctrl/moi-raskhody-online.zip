@@ -1,0 +1,23 @@
+name: iOS build check
+on:
+  push:
+    branches: [ios-app]
+    paths: ['ios-build/**', '.github/workflows/ios-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios-build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: node --check prepare.cjs && node --check theme.js && node --check native.js && node --check configure-native.cjs
+      - run: npm run ios:init
+      - run: xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

@@ -18,4 +18,5 @@ html=html.replace("if(cached){applyData(cached,'cache')}else{DATA_INFO.origin='b
 html=html.replace("if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))","if(false)");
 const theme=fs.readFileSync(path.join(__dirname,'theme.js'),'utf8');
 html=html.replace('</body>','<script>'+theme+'</script></body>');
+html=html.replace('</body>','<script>'+fs.readFileSync(path.join(__dirname,'native.js'),'utf8')+'</script></body>');
 fs.writeFileSync(path.join(out,'index.html'),html);

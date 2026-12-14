@@ -20,4 +20,10 @@ jobs:
       - run: npm install
       - run: node --check prepare.cjs && node --check theme.js && node --check native.js && node --check configure-native.cjs
       - run: npm run ios:init
-      - run: xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - run: xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moi-raskhody-ios-simulator
+          path: ios-build/build/Build/Products/Debug-iphonesimulator/App.app
+          if-no-files-found: error

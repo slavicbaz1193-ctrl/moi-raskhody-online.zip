@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prepare": "node prepare.cjs",
-    "ios:init": "npm run prepare && cap add ios",
-    "ios:sync": "npm run prepare && cap sync ios",
-    "ios:open": "cap open ios"
+    "ios:init": "npm run web:prepare && cap add ios && node configure-native.cjs",
+    "ios:sync": "npm run web:prepare && cap sync ios && node configure-native.cjs",
+    "ios:open": "cap open ios",
+    "web:prepare": "node prepare.cjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
-    "@capacitor/ios": "^7.0.0"
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0"

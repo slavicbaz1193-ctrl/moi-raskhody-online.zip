@@ -10,4 +10,6 @@ if(!html.includes('</head>')) throw new Error('Missing head');
 html=html.replace('</head>', '<style>'+css+'</style></head>');
 const icons={b:'▤',p:'₽',w:'♡',u:'⌂',l:'☆',s:'▥'};
 for(const [id,icon] of Object.entries(icons)) html=html.replace('id="tab-'+id+'"','id="tab-'+id+'" data-ios-icon="'+icon+'"');
+const theme=fs.readFileSync(path.join(__dirname,'theme.js'),'utf8');
+html=html.replace('</body>','<script>'+theme+'</script></body>');
 fs.writeFileSync(path.join(out,'index.html'),html);

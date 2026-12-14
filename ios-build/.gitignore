@@ -1,0 +1,4 @@
+node_modules/
+www/
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/Pods/

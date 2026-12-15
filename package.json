@@ -29,7 +29,11 @@
       "icon-512.png",
       "apple-touch-icon.png",
       "manifest.webmanifest",
-      "sw.js"
+      "sw.js",
+      "ios-build/cloud-crypto.js",
+      "ios-build/yandex-drive.js",
+      "ios-build/yandex-auth.js",
+      "ios-build/cloud-ui.js"
     ],
     "directories": {
       "output": "dist"

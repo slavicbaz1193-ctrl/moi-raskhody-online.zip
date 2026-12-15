@@ -19,4 +19,9 @@ html=html.replace("if('serviceWorker' in navigator && /^https?:$/.test(location.
 const theme=fs.readFileSync(path.join(__dirname,'theme.js'),'utf8');
 html=html.replace('</body>','<script>'+theme+'</script></body>');
 html=html.replace('</body>','<script>'+fs.readFileSync(path.join(__dirname,'native.js'),'utf8')+'</script></body>');
+for(const name of ['cloud-crypto.js','yandex-drive.js','yandex-auth.js','cloud-ui.js']) {
+ const source=fs.readFileSync(path.join(__dirname,name),'utf8');
+ new (require('node:vm').Script)(source,{filename:name});
+ html=html.replace('</body>', '<script>'+source+'</script></body>');
+}
 fs.writeFileSync(path.join(out,'index.html'),html);

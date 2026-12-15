@@ -19,10 +19,38 @@
   "build": {
     "appId": "ru.moi.raskhody",
     "productName": "Мои ежемесячные расходы",
-    "files": ["index.html", "main.js", "icon.png", "package.json"],
-    "directories": { "output": "dist" },
-    "win": { "icon": "icon.png", "target": ["portable", "nsis"] },
-    "mac": { "icon": "icon.png", "category": "public.app-category.finance", "target": ["dmg"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "files": [
+      "index.html",
+      "main.js",
+      "icon.png",
+      "package.json",
+      "data.json",
+      "icon-192.png",
+      "icon-512.png",
+      "apple-touch-icon.png",
+      "manifest.webmanifest",
+      "sw.js"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.finance",
+      "target": [
+        "dmg"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }

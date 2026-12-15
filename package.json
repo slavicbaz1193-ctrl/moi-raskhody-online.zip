@@ -8,9 +8,9 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win portable nsis",
-    "build:mac": "electron-builder --mac dmg",
-    "build:all": "electron-builder --win --mac"
+    "build:win": "electron-builder --win portable nsis --publish never",
+    "build:mac": "electron-builder --mac dmg --publish never",
+    "build:all": "electron-builder --win --mac --publish never"
   },
   "devDependencies": {
     "electron": "^33.0.0",
